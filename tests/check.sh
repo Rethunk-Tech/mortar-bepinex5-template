@@ -170,7 +170,7 @@ check_refused() {
         echo "refused: netcode with audience host built" >&2
         status=1
     fi
-    if ! (cd "$work/unshared/CheckMod" && dotnet build -c Release 2>&1 || true) | grep -q "configSync needs config on"; then
+    if ! grep -q "configSync needs config on" <<<"$(cd "$work/unshared/CheckMod" && dotnet build -c Release 2>&1 || true)"; then
         echo "refused: configSync without config built, or failed for another reason" >&2
         status=1
     fi

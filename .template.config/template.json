@@ -86,6 +86,20 @@
       "valueTransform": "msbuildXml",
       "replaces": "ModXmlAuthor"
     },
+    "copyrightHolder": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "Rethunk.Tech, LLC",
+      "description": "Who the licence and the assembly copyright name.",
+      "replaces": "ModCopyrightHolder",
+      "displayName": "Copyright holder"
+    },
+    "xmlCopyrightHolder": {
+      "type": "derived",
+      "valueSource": "copyrightHolder",
+      "valueTransform": "msbuildXml",
+      "replaces": "ModXmlCopyrightHolder"
+    },
     "team": {
       "type": "parameter",
       "datatype": "string",

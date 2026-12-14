@@ -23,7 +23,7 @@
   <PropertyGroup>
     <Authors>ModXmlAuthor</Authors>
     <Company>ModXmlAuthor</Company>
-    <Copyright>Copyright (c) ModYear ModXmlAuthor</Copyright>
+    <Copyright>Copyright (c) ModYear ModXmlCopyrightHolder</Copyright>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

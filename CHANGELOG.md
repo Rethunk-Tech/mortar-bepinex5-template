@@ -9,4 +9,4 @@
 ### Fixed
 
 - Dependabot's NuGet update checks no longer fail trying to reach Thunderstore.
-- Dependency review and Scorecard time out after 10 minutes again, not 30.
+- Dependency review and Scorecard keep the mods' 10 and 15 minute timeouts and their comments, not 30.

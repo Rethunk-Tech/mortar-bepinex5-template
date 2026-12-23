@@ -42,18 +42,19 @@ check_variant() {
         status=1
     fi
     (cd "$out" && git init -q && git add -A && git -c user.name=check -c user.email=check@example.com commit -qm check &&
-        dotnet restore --locked-mode >/dev/null &&
+        dotnet restore --locked-mode &&
         # Format only reads the sources, so it runs beside the builds.
         { dotnet format --verify-no-changes --no-restore & fmt=$!; } &&
-        dotnet build -c Release --no-restore >/dev/null &&
-        dotnet build -c Debug --no-restore >/dev/null &&
+        dotnet build -c Release --no-restore &&
+        dotnet build -c Debug --no-restore &&
         ! ls artifacts/bin/CheckMod/*/*_original.dll 2>/dev/null &&
         # A netcode mod's DLL must reference every game assembly at the version it compiled against: the patcher's own
         # Unity.Netcode.Runtime 4.0.0.0 reference makes Unity's API updater prompt. The target fails on any mismatch.
         { [ "$name" != on ] || dotnet msbuild src/CheckMod -p:Configuration=Release -nologo -v:q -t:ResolveAssemblyReferences\;VerifyNetcodeReferences; } &&
         wait "$fmt" &&
-        jq -e --arg d "$description" '.description == $d' artifacts/bin/CheckMod/release/manifest.json >/dev/null) ||
+        jq -e --arg d "$description" '.description == $d' artifacts/bin/CheckMod/release/manifest.json) >"$work/$name.log" 2>&1 ||
         {
+            cat "$work/$name.log" >&2
             echo "$name: the generated project is not formatted, does not build in Release and Debug, keeps an unpatched DLL, references a game assembly at another version than it compiled against, or writes a manifest.json without the description as given" >&2
             status=1
         }

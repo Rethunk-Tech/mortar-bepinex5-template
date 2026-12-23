@@ -10,3 +10,6 @@ reason = "pinned to the targeted Lethal Company build"
 package = "BepInEx.Core"
 max_version = "5"
 reason = "Lethal Company loads BepInEx 5"
+
+[verify]
+online_gates = ["test"]  # the check restores the mods it generates

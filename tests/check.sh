@@ -37,6 +37,10 @@ check_variant() {
         echo "$name: the generated CHANGELOG.md holds more than its heading" >&2
         status=1
     fi
+    if grep -q online_gates "$out/.repo-ops.toml"; then
+        echo "$name: the generated .repo-ops.toml holds this template's own verify setting" >&2
+        status=1
+    fi
     if grep -rInE "$leftover" "$out"; then
         echo "$name: the generated project keeps a placeholder or a template conditional (above)" >&2
         status=1

@@ -10,6 +10,8 @@ reason = "pinned to the targeted Lethal Company build"
 package = "BepInEx.Core"
 max_version = "5"
 reason = "Lethal Company loads BepInEx 5"
+#if (false)
 
 [verify]
-online_gates = ["test"]  # the check restores the mods it generates
+online_gates = ["test"]  # the check downloads ConfigSync from Thunderstore
+#endif

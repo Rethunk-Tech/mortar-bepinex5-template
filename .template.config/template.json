@@ -16,6 +16,22 @@
   },
   "sourceName": "ModTemplate",
   "preferNameDirectory": true,
+  "SpecialCustomOperations": {
+    "**/.repo-ops.toml": {
+      "operations": [
+        {
+          "type": "conditional",
+          "configuration": {
+            "if": ["#if"],
+            "endif": ["#endif"],
+            "trim": true,
+            "wholeLine": true,
+            "evaluator": "C++"
+          }
+        }
+      ]
+    }
+  },
   "sources": [
     {
       "modifiers": [
